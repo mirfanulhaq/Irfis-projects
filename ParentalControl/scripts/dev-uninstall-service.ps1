@@ -11,8 +11,13 @@ try {
     } else {
         Write-Output "Service was not installed."
     }
-    Get-Process ShortGuard.Monitor -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process ShortGuard.Monitor, ShortGuard.Dashboard -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep 1
+    # Monitor log files in every user's profile.
+    Get-ChildItem 'C:\Users' -Directory | ForEach-Object {
+        $log = Join-Path $_.FullName 'AppData\Local\ShortGuard'
+        if (Test-Path $log) { Remove-Item $log -Recurse -Force; Write-Output "Log folder removed: $log" }
+    }
     $install = Join-Path $env:ProgramFiles 'ShortGuard'
     if (Test-Path $install) {
         Remove-Item $install -Recurse -Force
