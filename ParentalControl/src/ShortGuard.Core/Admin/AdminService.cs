@@ -91,6 +91,18 @@ public sealed class AdminService(ShortGuardDatabase db, PolicyEngine engine, ILo
         return null;
     }
 
+    /// <summary>
+    /// "Forgot password": removes the ShortGuard password so a new one can be created.
+    /// Limits and history are kept. Only reachable from the dashboard, which in a real
+    /// installation always runs with Windows administrator rights, so a child cannot use it.
+    /// </summary>
+    public void ResetPassword()
+    {
+        db.SetSetting(SettingKeys.AdminPassword, "");
+        _failedAttempts = 0;
+        _lockedUntil = DateTimeOffset.MinValue;
+    }
+
     // ---------- Users & limits ----------
 
     /// <summary>All Windows accounts on this PC with their rules and today's usage.</summary>

@@ -22,6 +22,13 @@ public sealed partial class MainViewModel : ObservableObject
 
     public void Unlock() => Current = new ShellViewModel(Admin);
 
+    /// <summary>Forgotten password: clear it and show the "create a password" screen again.</summary>
+    public void ResetPassword()
+    {
+        Admin.ResetPassword();
+        Current = new SetupViewModel(this);
+    }
+
     /// <summary>Developer mode only (separate test database): open a page without logging in.</summary>
     public void DevOpenPage(string page)
     {
@@ -65,4 +72,6 @@ public sealed partial class LoginViewModel(MainViewModel main) : ObservableObjec
                 break;
         }
     }
+
+    public void ResetPassword() => main.ResetPassword();
 }

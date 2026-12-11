@@ -18,6 +18,9 @@
                 <TextBlock Text="{Binding Error}" Style="{StaticResource ErrorText}"/>
                 <Button Content="Unlock dashboard" Style="{StaticResource PrimaryButton}"
                         HorizontalAlignment="Stretch" Margin="0,14,0,0" Click="Unlock_Click"/>
+                <TextBlock HorizontalAlignment="Center" Margin="0,16,0,0">
+                    <Hyperlink Click="Forgot_Click">Forgot password?</Hyperlink>
+                </TextBlock>
             </StackPanel>
         </Border>
     </Grid>

@@ -94,6 +94,23 @@ public sealed class AdminServiceTests : IDisposable
         Assert.Equal(LoginResult.Ok, _admin.TryLogin("NewPass#2"));
     }
 
+    [Fact]
+    public void Forgotten_password_can_be_reset_and_limits_are_kept()
+    {
+        _admin.SetInitialPassword("Parent#1", "Parent#1");
+        _admin.SaveUser(Child, "Test", true, [PlatformLimit.Blocked(Platform.TikTok)]);
+        for (var i = 0; i < AdminService.FreeAttempts; i++) _admin.TryLogin("guess" + i);
+
+        _admin.ResetPassword();
+
+        Assert.False(_admin.IsPasswordSet);
+        Assert.Equal(TimeSpan.Zero, _admin.LockoutRemaining);
+        Assert.Equal(LoginResult.NoPasswordSet, _admin.TryLogin("Parent#1"));
+        Assert.Null(_admin.SetInitialPassword("Fresh#123", "Fresh#123"));
+        Assert.Equal(LoginResult.Ok, _admin.TryLogin("Fresh#123"));
+        Assert.True(_engine.GetStatus(Child, Platform.TikTok).IsBlocked);
+    }
+
     // ---------- Users & limits ----------
 
     [Fact]
