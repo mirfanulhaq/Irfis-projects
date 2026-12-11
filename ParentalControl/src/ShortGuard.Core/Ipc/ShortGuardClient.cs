@@ -13,7 +13,7 @@ namespace ShortGuard.Core.Ipc;
 /// The monitor side of the pipe. Reconnects automatically if the service restarts.
 /// Not thread-safe: use from one thread.
 /// </summary>
-public sealed partial class ShortGuardClient : IDisposable
+public sealed partial class ShortGuardClient : Monitoring.IServiceChannel, IDisposable
 {
     private static readonly UTF8Encoding Utf8 = new(encoderShouldEmitUTF8Identifier: false);
 

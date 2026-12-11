@@ -3,6 +3,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using ShortGuard.Core.Detection;
 using ShortGuard.Core.Ipc;
+using ShortGuard.Core.Monitoring;
 using ShortGuard.Core.Policy;
 using Forms = System.Windows.Forms;
 

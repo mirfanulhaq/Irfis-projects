@@ -16,7 +16,7 @@ public sealed record BrowserSnapshot(
 /// (the same accessibility technology screen readers use). No browser extension needed.
 /// </summary>
 /// <remarks>Not thread-safe: use one instance from a single background thread.</remarks>
-public sealed class BrowserUrlReader
+public sealed class BrowserUrlReader : Monitoring.IForegroundBrowser
 {
     /// <summary>Process names (without .exe) of the supported browsers.</summary>
     public static readonly IReadOnlyDictionary<string, string> SupportedBrowsers =

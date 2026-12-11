@@ -22,14 +22,21 @@ public partial class App : System.Windows.Application
             return;
         }
 
+        DispatcherUnhandledException += (_, args) =>
+        {
+            MonitorUi.Log($"ERROR (UI): {args.Exception}");
+            args.Handled = true; // keep running
+        };
+
+        MonitorUi.Log("Monitor started.");
         _tray = new TrayIcon();
-        _loop = new MonitorLoop(Dispatcher, _tray);
-        _loop.NotMonitored += () => Dispatcher.BeginInvoke(() => Shutdown());
+        _loop = new MonitorLoop(new MonitorUi(Dispatcher, _tray, () => Shutdown()));
         _loop.Start();
     }
 
     protected override void OnExit(System.Windows.ExitEventArgs e)
     {
+        MonitorUi.Log("Monitor stopped.");
         _loop?.Stop();
         _tray?.Dispose();
         _singleInstance?.Dispose();

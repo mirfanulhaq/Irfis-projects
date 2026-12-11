@@ -5,10 +5,9 @@ using System.Windows.Threading;
 using Brushes = System.Windows.Media.Brushes;
 using Color = System.Windows.Media.Color;
 using FontFamily = System.Windows.Media.FontFamily;
+using ShortGuard.Core.Monitoring;
 
 namespace ShortGuard.Monitor;
-
-internal enum NoticeKind { Info, Warning, Blocked }
 
 /// <summary>
 /// A small message card in the bottom-right corner of the screen. It never takes keyboard
