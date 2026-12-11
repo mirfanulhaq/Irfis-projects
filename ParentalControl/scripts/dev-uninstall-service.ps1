@@ -12,6 +12,12 @@ try {
         Write-Output "Service was not installed."
     }
     Get-Process ShortGuard.Monitor -ErrorAction SilentlyContinue | Stop-Process -Force
+    Start-Sleep 1
+    $install = Join-Path $env:ProgramFiles 'ShortGuard'
+    if (Test-Path $install) {
+        Remove-Item $install -Recurse -Force
+        Write-Output "Program files removed: $install"
+    }
     $data = Join-Path $env:ProgramData 'ShortGuard'
     if (Test-Path $data) {
         Remove-Item $data -Recurse -Force
