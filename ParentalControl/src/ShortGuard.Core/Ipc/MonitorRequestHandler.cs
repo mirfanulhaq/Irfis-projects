@@ -58,7 +58,8 @@ public sealed class MonitorRequestHandler(ShortGuardDatabase db, PolicyEngine en
                     var s = engine.GetStatus(sid, p);
                     return new PlatformStatus(p, s.State, Ms(s.Remaining));
                 }).ToList();
-                return new MonitorResponse(true, Monitored: monitored, Platforms: list);
+                return new MonitorResponse(true, Monitored: monitored, Platforms: list,
+                    ShowTray: db.GetSetting(SettingKeys.ShowTrayToChild) != "0");
             }
 
             default:

@@ -3,6 +3,7 @@ using ShortGuard.Core.Ipc;
 using ShortGuard.Core.Policy;
 using ShortGuard.Core.Storage;
 using ShortGuard.Service;
+using FolderSecurity = ShortGuard.Core.Storage.FolderSecurity;
 
 // ShortGuard background service.
 //  - Installed as a Windows service, it runs as SYSTEM from Windows start-up.

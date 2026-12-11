@@ -32,7 +32,8 @@ public sealed record MonitorResponse(
     AccessState State = AccessState.Unlimited,
     long? RemainingMs = null,
     int? Warning = null,
-    IReadOnlyList<PlatformStatus>? Platforms = null)
+    IReadOnlyList<PlatformStatus>? Platforms = null,
+    bool? ShowTray = null)
 {
     [JsonIgnore]
     public bool IsBlocked => State == AccessState.Blocked;

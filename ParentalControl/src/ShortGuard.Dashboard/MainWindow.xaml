@@ -1,0 +1,20 @@
+<Window x:Class="ShortGuard.Dashboard.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ShortGuard.Dashboard.ViewModels"
+        xmlns:v="clr-namespace:ShortGuard.Dashboard.Views"
+        Title="{Binding WindowTitle}" Icon="pack://application:,,,/shortguard.ico"
+        Width="1120" Height="740" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Bg}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:SetupViewModel}"><v:SetupView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LoginViewModel}"><v:LoginView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ShellViewModel}"><v:ShellView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OverviewViewModel}"><v:OverviewView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UsersViewModel}"><v:UsersView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}"><v:ReportsView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView/></DataTemplate>
+    </Window.Resources>
+    <ContentControl Content="{Binding Current}" Focusable="False"/>
+</Window>

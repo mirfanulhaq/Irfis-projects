@@ -1,0 +1,42 @@
+<UserControl x:Class="ShortGuard.Dashboard.Views.ShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <!-- Left-hand menu -->
+        <Border DockPanel.Dock="Left" Width="230" Background="{StaticResource Panel}"
+                BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="12,18,12,12">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,22">
+                    <Image Source="pack://application:,,,/shortguard-logo.png" Width="28" Height="28"/>
+                    <TextBlock Text="ShortGuard" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+                <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="8,12,8,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8" Fill="{StaticResource Ok}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Protection active" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Muted}"/>
+                        </StackPanel>
+                        <TextBlock Text="Limits reset at 12:00 AM" FontSize="12" Foreground="{StaticResource Muted}" Margin="16,2,0,0"/>
+                    </StackPanel>
+                </Border>
+                <ListBox ItemsSource="{Binding Pages}" SelectedItem="{Binding Selected}"
+                         BorderThickness="0" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="2,4">
+                                <TextBlock Text="{Binding Icon}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                           FontSize="16" VerticalAlignment="Center" Width="22"/>
+                                <TextBlock Text="{Binding Title}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Selected page -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ContentControl Content="{Binding Selected}" Margin="32,26,32,32" Focusable="False"/>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

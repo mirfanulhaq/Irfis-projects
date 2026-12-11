@@ -1,9 +1,10 @@
+using System.IO;
 using System.Security.AccessControl;
 using System.Security.Principal;
 
-namespace ShortGuard.Service;
+namespace ShortGuard.Core.Storage;
 
-internal static class FolderSecurity
+public static class FolderSecurity
 {
     /// <summary>
     /// Makes the data folder readable and writable only by Windows itself (SYSTEM) and

@@ -7,8 +7,8 @@ namespace ShortGuard.Service;
 /// <summary>Deletes history older than the configured number of days (default 90).</summary>
 internal sealed class Housekeeping(ShortGuardDatabase db, PolicyEngine engine, ILogger<Housekeeping> logger) : BackgroundService
 {
-    public const string HistoryDaysSetting = "history_days";
-    public const int DefaultHistoryDays = 90;
+    private const string HistoryDaysSetting = SettingKeys.HistoryDays;
+    private const int DefaultHistoryDays = SettingKeys.DefaultHistoryDays;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {

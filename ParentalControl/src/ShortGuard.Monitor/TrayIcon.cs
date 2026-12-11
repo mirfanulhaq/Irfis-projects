@@ -38,6 +38,9 @@ internal sealed partial class TrayIcon : IDisposable
 
     public void Update(MonitorResponse? summary)
     {
+        // The parent can choose to hide the icon (Dashboard > Settings).
+        _icon.Visible = summary?.ShowTray != false;
+
         if (summary?.Platforms is null)
         {
             _icon.Text = "ShortGuard";

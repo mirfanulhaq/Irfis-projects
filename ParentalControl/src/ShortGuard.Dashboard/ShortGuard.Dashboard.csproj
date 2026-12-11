@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ShortGuard.Dashboard</AssemblyName>
+    <RootNamespace>ShortGuard.Dashboard</RootNamespace>
+    <ApplicationIcon>..\..\assets\shortguard.ico</ApplicationIcon>
+    <!-- Windows 11 "Fluent" look built into .NET 10 (still marked experimental). -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <!-- Release builds always ask for administrator rights (first lock).
+       Debug builds run without them, against a separate developer database (see App.xaml.cs). -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <ProjectReference Include="..\ShortGuard.Core\ShortGuard.Core.csproj" />
+    <Resource Include="..\..\assets\shortguard.ico" Link="shortguard.ico" />
+    <Resource Include="..\..\assets\shortguard-logo.png" Link="shortguard-logo.png" />
+  </ItemGroup>
+
+</Project>

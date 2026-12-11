@@ -64,7 +64,7 @@ public sealed class PolicyEngine
 
             var warning = LimitRules.CrossedWarning(before.Remaining, after.Remaining);
             if (warning is int w)
-                _db.LogEvent(new ActivityEvent(now, sid, platform, EventKind.Warning, $"{w} minute(s) left"));
+                _db.LogEvent(new ActivityEvent(now, sid, platform, EventKind.Warning, $"{w} minute{(w == 1 ? "" : "s")} left"));
 
             if (after.IsBlocked)
                 _db.LogEvent(new ActivityEvent(now, sid, platform, EventKind.LimitReached, null));
