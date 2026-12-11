@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/ShortGuard.Core/ShortGuard.Core.csproj" />
+    <Project Path="src/ShortGuard.Service/ShortGuard.Service.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ShortGuard.Core.Tests/ShortGuard.Core.Tests.csproj" />

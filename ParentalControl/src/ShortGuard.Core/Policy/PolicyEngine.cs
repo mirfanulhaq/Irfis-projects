@@ -92,7 +92,7 @@ public sealed class PolicyEngine
         }
     }
 
-    private bool IsMonitored(string sid) => _db.GetUser(sid)?.Monitored == true;
+    public bool IsMonitored(string sid) => _db.GetUser(sid)?.Monitored == true;
 
     private AccessStatus Evaluate(string sid, Platform platform, DateOnly day)
     {

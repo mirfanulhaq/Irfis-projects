@@ -117,6 +117,19 @@ public sealed class ShortGuardDatabase
             """, ("$s", user.Sid), ("$n", user.UserName), ("$m", user.Monitored ? 1 : 0));
     }
 
+    /// <summary>
+    /// Records a Windows account the first time it is seen (not monitored by default)
+    /// and keeps its name up to date. Never changes the monitored setting.
+    /// </summary>
+    public void EnsureUser(string sid, string userName)
+    {
+        using var c = Open();
+        Execute(c, """
+            INSERT INTO users(sid, name, monitored) VALUES ($s, $n, 0)
+            ON CONFLICT(sid) DO UPDATE SET name = excluded.name;
+            """, ("$s", sid), ("$n", userName));
+    }
+
     public MonitoredUser? GetUser(string sid)
     {
         using var c = Open();
