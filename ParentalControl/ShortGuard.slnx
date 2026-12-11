@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/poc/">
+    <Project Path="poc/BrowserProbe/BrowserProbe.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ShortGuard.Core/ShortGuard.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShortGuard.Core.Tests/ShortGuard.Core.Tests.csproj" />
+  </Folder>
+</Solution>

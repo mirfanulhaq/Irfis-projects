@@ -1,0 +1,17 @@
+# Build output (re-created by every build)
+bin/
+obj/
+artifacts/
+
+# Editor / IDE files
+.vs/
+*.user
+*.suo
+
+# Test results
+TestResults/
+
+# Local databases created during testing
+*.db
+*.db-wal
+*.db-shm

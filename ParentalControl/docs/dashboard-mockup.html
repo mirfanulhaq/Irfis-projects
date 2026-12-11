@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShortGuard — Dashboard Mock-up</title>
+<style>
+  :root{
+    --bg:#f3f5f9; --panel:#ffffff; --ink:#1b2333; --muted:#6b7385; --line:#e3e7ef;
+    --brand:#2f5bea; --brand-soft:#e8eefe; --ok:#1f9d6b; --warn:#d98a00; --bad:#d64545;
+    --yt:#e53935; --ig:#c13584; --tt:#111111; --dm:#0066dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:#cfd6e3;color:var(--ink);
+       display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+  .window{width:1100px;max-width:100%;height:700px;background:var(--bg);border-radius:10px;overflow:hidden;
+          box-shadow:0 20px 60px rgba(20,30,60,.25);display:flex;flex-direction:column}
+  .titlebar{height:36px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;
+            padding:0 12px;font-size:13px;color:var(--muted);gap:8px}
+  .titlebar .logo{width:16px;height:16px;border-radius:4px;background:var(--brand)}
+  .titlebar .ctrls{margin-left:auto;letter-spacing:18px}
+  .body{flex:1;display:flex;min-height:0}
+  /* Login */
+  #login{flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eef2fb,#dfe7fb)}
+  .login-card{width:360px;background:var(--panel);border-radius:12px;padding:36px;box-shadow:0 8px 30px rgba(30,50,110,.12);text-align:center}
+  .shield{width:56px;height:56px;margin:0 auto 14px;border-radius:14px;background:var(--brand);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px}
+  .login-card h1{font-size:22px;margin:0 0 4px}
+  .login-card p{color:var(--muted);font-size:13px;margin:0 0 22px}
+  input[type=password],input[type=text],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px;background:#fff}
+  .btn{display:inline-block;border:0;border-radius:6px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer;background:var(--brand);color:#fff}
+  .btn.full{width:100%;margin-top:14px}
+  .btn.ghost{background:var(--brand-soft);color:var(--brand)}
+  .hint{font-size:12px;color:var(--muted);margin-top:12px}
+  /* App */
+  #app{flex:1;display:none;min-height:0}
+  nav{width:210px;background:var(--panel);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+  nav .brand{font-weight:600;font-size:16px;padding:4px 10px 16px;display:flex;align-items:center;gap:8px}
+  nav .brand span{width:22px;height:22px;border-radius:6px;background:var(--brand);display:inline-block}
+  nav a{padding:9px 12px;border-radius:6px;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer;display:flex;gap:10px}
+  nav a:hover{background:#f1f3f8}
+  nav a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  nav .status{margin-top:auto;font-size:12px;color:var(--muted);padding:10px;border-top:1px solid var(--line)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+  main{flex:1;overflow:auto;padding:24px 28px}
+  h2{margin:0 0 4px;font-size:22px} .sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+  .grid{display:grid;gap:16px}
+  .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:1fr 1fr}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h3{margin:0 0 12px;font-size:14px;font-weight:600}
+  .kpi .label{font-size:12px;color:var(--muted)} .kpi .val{font-size:26px;font-weight:600;margin-top:4px}
+  .kpi .val small{font-size:13px;color:var(--muted);font-weight:400}
+  .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .row:last-child{border-bottom:0}
+  .avatar{width:32px;height:32px;border-radius:50%;background:#dfe6fb;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+  .bar{height:8px;background:#edf0f6;border-radius:4px;overflow:hidden;flex:1}
+  .bar i{display:block;height:100%;border-radius:4px}
+  .pill{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600}
+  .pill.ok{background:#e3f5ee;color:var(--ok)} .pill.warn{background:#fdf2dc;color:var(--warn)} .pill.bad{background:#fbe5e5;color:var(--bad)}
+  .plat{width:10px;height:10px;border-radius:3px;display:inline-block}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:10px 6px;border-bottom:1px solid var(--line)}
+  .toggle{width:36px;height:20px;border-radius:10px;background:var(--brand);position:relative;display:inline-block;vertical-align:middle;cursor:pointer}
+  .toggle::after{content:"";position:absolute;top:3px;left:19px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
+  .toggle.off{background:#c7cdd9} .toggle.off::after{left:3px}
+  .userlist{display:flex;gap:8px;margin-bottom:16px}
+  .chip{padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}
+  .chip.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .chart{display:flex;align-items:flex-end;gap:14px;height:180px;padding:8px 4px 0}
+  .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:4px;overflow:hidden}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:10px}
+  .view{display:none} .view.active{display:block}
+  .note{font-size:12px;color:var(--muted)}
+  .field{margin-bottom:14px} .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar"><div class="logo"></div>ShortGuard — Parental Control<span class="ctrls">– ▢ ✕</span></div>
+  <div class="body">
+
+    <!-- LOGIN -->
+    <section id="login">
+      <div class="login-card">
+        <div class="shield">🛡</div>
+        <h1>ShortGuard</h1>
+        <p>Enter the administrator password to continue</p>
+        <input type="password" placeholder="Password" value="••••••••">
+        <button class="btn full" onclick="enter()">Unlock dashboard</button>
+        <div class="hint">Mock-up: click "Unlock dashboard" to continue</div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="app">
+      <nav>
+        <div class="brand"><span></span>ShortGuard</div>
+        <a class="active" data-v="overview">▦ Overview</a>
+        <a data-v="users">👤 Users &amp; limits</a>
+        <a data-v="reports">📊 Reports</a>
+        <a data-v="settings">⚙ Settings</a>
+        <div class="status"><span class="dot"></span>Protection active<br>Resets at 12:00 AM</div>
+      </nav>
+      <main>
+
+        <!-- OVERVIEW -->
+        <div class="view active" id="overview">
+          <h2>Overview</h2><div class="sub">Today, Friday 11 December · 2 users monitored</div>
+          <div class="grid g4">
+            <div class="card kpi"><div class="label">Short-video time today</div><div class="val">52 <small>min</small></div></div>
+            <div class="card kpi"><div class="label">Limits reached</div><div class="val">1</div></div>
+            <div class="card kpi"><div class="label">Redirects today</div><div class="val">4</div></div>
+            <div class="card kpi"><div class="label">Monitored browsers</div><div class="val">4</div></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Today by user</h3>
+            <div class="row"><div class="avatar">AH</div><div style="width:120px">Ahmed</div>
+              <div class="bar"><i style="width:100%;background:var(--bad)"></i></div><div style="width:110px;text-align:right">30 / 30 min</div><span class="pill bad">Limit reached</span></div>
+            <div class="row"><div class="avatar">SA</div><div style="width:120px">Sara</div>
+              <div class="bar"><i style="width:73%;background:var(--warn)"></i></div><div style="width:110px;text-align:right">22 / 30 min</div><span class="pill warn">8 min left</span></div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Recent activity</h3>
+            <table>
+              <tr><th>Time</th><th>User</th><th>Platform</th><th>Event</th></tr>
+              <tr><td>7:42 PM</td><td>Ahmed</td><td><span class="plat" style="background:var(--yt)"></span> YouTube Shorts</td><td>Limit reached — redirected to youtube.com</td></tr>
+              <tr><td>7:37 PM</td><td>Ahmed</td><td><span class="plat" style="background:var(--yt)"></span> YouTube Shorts</td><td>5-minute warning shown</td></tr>
+              <tr><td>6:15 PM</td><td>Sara</td><td><span class="plat" style="background:var(--tt)"></span> TikTok</td><td>Blocked (TikTok not allowed)</td></tr>
+              <tr><td>5:58 PM</td><td>Sara</td><td><span class="plat" style="background:var(--ig)"></span> Instagram Reels</td><td>Watching started (Edge)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="view" id="users">
+          <h2>Users &amp; limits</h2><div class="sub">Windows accounts on this PC. Turn monitoring on and set a daily limit for each platform.</div>
+          <div class="userlist">
+            <span class="chip active">Ahmed</span><span class="chip">Sara</span><span class="chip">mirfa (admin) — not monitored</span>
+          </div>
+          <div class="card">
+            <div class="row" style="border:0;padding-top:0"><div class="avatar">AH</div><div><b>Ahmed</b><div class="note">Windows account: PC\ahmed · Standard user ✓</div></div>
+              <div style="margin-left:auto;font-size:14px">Monitoring &nbsp;<span class="toggle"></span></div></div>
+            <table style="margin-top:8px">
+              <tr><th>Platform</th><th>Allowed</th><th>Daily limit</th><th>Used today</th></tr>
+              <tr><td><span class="plat" style="background:var(--yt)"></span> YouTube Shorts</td><td><span class="toggle"></span></td><td><select style="width:140px"><option>30 minutes</option></select></td><td>30 min</td></tr>
+              <tr><td><span class="plat" style="background:var(--ig)"></span> Instagram Reels</td><td><span class="toggle"></span></td><td><select style="width:140px"><option>20 minutes</option></select></td><td>0 min</td></tr>
+              <tr><td><span class="plat" style="background:var(--tt)"></span> TikTok</td><td><span class="toggle off"></span></td><td><select style="width:140px" disabled><option>Blocked</option></select></td><td>—</td></tr>
+              <tr><td><span class="plat" style="background:var(--dm)"></span> Dailymotion videos</td><td><span class="toggle"></span></td><td><select style="width:140px"><option>15 minutes</option></select></td><td>0 min</td></tr>
+            </table>
+            <div style="margin-top:16px;display:flex;gap:8px"><button class="btn">Save changes</button><button class="btn ghost">Give 15 extra minutes today</button></div>
+          </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div class="view" id="reports">
+          <h2>Reports</h2><div class="sub">Short-video minutes per day — last 7 days</div>
+          <div class="userlist"><span class="chip active">Ahmed</span><span class="chip">Sara</span></div>
+          <div class="card">
+            <div class="chart" id="chart"></div>
+            <div class="legend">
+              <span><span class="plat" style="background:var(--yt)"></span> YouTube Shorts</span>
+              <span><span class="plat" style="background:var(--ig)"></span> Instagram Reels</span>
+              <span><span class="plat" style="background:var(--tt)"></span> TikTok</span>
+              <span><span class="plat" style="background:var(--dm)"></span> Dailymotion</span>
+            </div>
+          </div>
+          <div class="grid g2" style="margin-top:16px">
+            <div class="card kpi"><div class="label">Weekly average</div><div class="val">34 <small>min / day</small></div></div>
+            <div class="card kpi"><div class="label">Days limit reached</div><div class="val">3 <small>of 7</small></div></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="view" id="settings">
+          <h2>Settings</h2><div class="sub">Application-wide options</div>
+          <div class="grid g2">
+            <div class="card">
+              <h3>Administrator password</h3>
+              <div class="field"><label>Current password</label><input type="password"></div>
+              <div class="field"><label>New password</label><input type="password"></div>
+              <div class="field"><label>Confirm new password</label><input type="password"></div>
+              <button class="btn">Change password</button>
+            </div>
+            <div class="card">
+              <h3>Monitoring</h3>
+              <div class="row"><div>Daily reset time</div><div style="margin-left:auto">12:00 AM</div></div>
+              <div class="row"><div>Warn before limit</div><div style="margin-left:auto">5 min and 1 min</div></div>
+              <div class="row"><div>Show remaining time to child (tray icon)</div><span class="toggle" style="margin-left:auto"></span></div>
+              <div class="row"><div>Browsers monitored</div><div style="margin-left:auto">Edge · Chrome · Firefox · Opera</div></div>
+              <div class="row"><div>Keep history for</div><div style="margin-left:auto">90 days</div></div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+  </div>
+</div>
+<script>
+  function enter(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='flex';}
+  document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{
+    document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(a.dataset.v).classList.add('active');
+  });
+  document.querySelectorAll('.toggle').forEach(t=>t.onclick=()=>t.classList.toggle('off'));
+  // demo chart data: [yt, ig, tt, dm]
+  const days=[['Sat',[25,10,0,5]],['Sun',[30,15,0,0]],['Mon',[18,6,0,2]],['Tue',[30,20,0,0]],['Wed',[12,8,0,4]],['Thu',[30,5,0,0]],['Fri',[30,0,0,0]]];
+  const cols=['var(--yt)','var(--ig)','var(--tt)','var(--dm)'];const max=60;
+  document.getElementById('chart').innerHTML=days.map(([d,v])=>{
+    const tot=v.reduce((a,b)=>a+b,0);
+    return `<div class="col"><div>${tot}m</div><div class="stack" style="height:${tot/max*140}px">${v.map((m,i)=>m?`<div style="height:${m/tot*100}%;background:${cols[i]}"></div>`:'').join('')}</div><div>${d}</div></div>`;}).join('');
+</script>
+</body>
+</html>
