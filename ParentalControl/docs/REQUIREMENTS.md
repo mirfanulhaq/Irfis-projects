@@ -1,6 +1,6 @@
-# Parental Control for Windows — Requirements (v0.1)
+# Parental Control for Windows — Requirements (v1.0)
 
-Working name: **ShortGuard** (can be changed)
+Product name: **ShortGuard** — version 1.0.0
 
 ## 1. Purpose
 A Windows application that limits how much time each child spends watching short-form
@@ -48,7 +48,7 @@ while leaving normal browsing of those sites untouched.
         or "Unlimited").
 - FR-14 A warning notification appears 5 minutes and 1 minute before a limit runs out.
 - FR-15 When a limit is reached, the browser is redirected to the site's home page
-        (youtube.com, instagram.com, tiktok.com → blocked page/home, dailymotion.com).
+        (youtube.com, instagram.com, dailymotion.com; TikTok → google.com, as all of TikTok is short videos).
 - FR-16 Any further attempt to open that platform's short videos that day is redirected immediately.
 - FR-17 All counters reset daily at **12:00 AM** (local PC time).
 
@@ -58,10 +58,11 @@ while leaving normal browsing of those sites untouched.
 - FR-20 Each redirect (block event) is logged with time and platform.
 
 ### 3.6 Installation
-- FR-21 Delivered as a single `Setup.exe` installer with a standard install wizard.
+- FR-21 Delivered as a single `ShortGuard-Setup-<version>.exe` installer with a standard install wizard.
 - FR-22 The installer installs the background service, starts it, and adds a Start-menu shortcut
         for the admin dashboard.
 - FR-23 Uninstall removes all program files (option to keep or delete usage history).
+- FR-24 The dashboard shows whether protection (the background service) is actually running.
 
 ## 4. Non-functional requirements
 - NFR-1  Professional, modern UI (Windows 11 style, light theme).
@@ -75,12 +76,17 @@ while leaving normal browsing of those sites untouched.
 - L-2  Monitored children must use **standard** Windows accounts, not administrator accounts.
 - L-3  Without a paid code-signing certificate, Windows shows an "Unknown publisher" warning at install.
 - L-4  Rare browsers outside the supported list are not monitored.
+- L-5  Store apps (TikTok / Instagram apps) are not monitored; only web browsers.
 
 ## 6. Decisions log
 - D-1  (2026-12-11) Monitor the most common browsers rather than block others (FR-9).
 - D-2  (2026-12-11) Limits are set per user and per platform, similar to Microsoft Family.
 - D-3  (2026-12-11) Dashboard design mock-up approved (docs/dashboard-mockup.html),
        including the "extra 15 minutes" button and the child's tray icon showing remaining time.
+- D-4  (2026-12-11) Dashboard protected by both the Windows administrator prompt (UAC) and the ShortGuard password.
+- D-5  (2026-12-11) Installer bundles the .NET runtime (self-contained), so target PCs need nothing else.
+- D-6  (2026-12-11) "Forgot password?" resets the ShortGuard password (limits kept); safe because the dashboard is behind UAC.
+- D-7  (2026-12-12) Added FR-24: dashboard shows a live "Protection active / NOT active" status.
 
 ## 7. Technical design summary
 | Component | Technology | Role |

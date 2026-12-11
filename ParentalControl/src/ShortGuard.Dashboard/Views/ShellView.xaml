@@ -13,8 +13,31 @@
                 <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="8,12,8,0">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="8" Height="8" Fill="{StaticResource Ok}" VerticalAlignment="Center"/>
-                            <TextBlock Text="Protection active" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Muted}"/>
+                            <Ellipse Width="8" Height="8" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource Ok}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ProtectionActive}" Value="False">
+                                                <Setter Property="Fill" Value="{StaticResource Bad}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding ProtectionText}" Margin="8,0,0,0" FontSize="12" TextWrapping="Wrap" MaxWidth="170">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ProtectionActive}" Value="False">
+                                                <Setter Property="Foreground" Value="{StaticResource Bad}"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
                         <TextBlock Text="Limits reset at 12:00 AM" FontSize="12" Foreground="{StaticResource Muted}" Margin="16,2,0,0"/>
                     </StackPanel>
