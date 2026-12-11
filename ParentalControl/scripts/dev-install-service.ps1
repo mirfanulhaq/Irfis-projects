@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory)] [string] $SourceDir,     # published app files
     [Parameter(Mandatory)] [string] $LogFile,
     [string] $DevToolExe,                           # optional: configure test users
-    [string[]] $ConfigureArgs
+    [string] $ConfigureArgs                         # comma-separated, e.g. "monitor,Test,TikTok=0"
 )
 $ErrorActionPreference = 'Stop'
 $InstallDir = Join-Path $env:ProgramFiles 'ShortGuard'
@@ -39,7 +39,7 @@ try {
 
     if ($DevToolExe) {
         Write-Output "Configuring test users: $ConfigureArgs"
-        & $DevToolExe @ConfigureArgs
+        & $DevToolExe @($ConfigureArgs -split ',')
     }
     Write-Output "INSTALL OK"
 }
