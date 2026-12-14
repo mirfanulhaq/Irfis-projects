@@ -8,6 +8,13 @@ public static class LimitRules
     /// <summary>Warnings are shown when the remaining time drops past these points.</summary>
     public static readonly int[] WarningMinutes = [5, 1];
 
+    /// <summary>The largest daily limit a parent can type in (a whole day).</summary>
+    public const int MaxDailyMinutes = 24 * 60;
+
+    /// <summary>Checks a typed-in daily limit. Returns an error message, or null if it is fine.</summary>
+    public static string? ValidateMinutes(int minutes) =>
+        minutes is < 1 or > MaxDailyMinutes ? $"Enter a number of minutes between 1 and {MaxDailyMinutes}." : null;
+
     /// <summary>The calendar day that usage is counted against. Resets at 12:00 AM local time.</summary>
     public static DateOnly UsageDay(DateTimeOffset localNow) => DateOnly.FromDateTime(localNow.DateTime);
 

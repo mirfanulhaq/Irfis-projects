@@ -140,6 +140,29 @@ public sealed class AdminServiceTests : IDisposable
         Assert.Equal(AccessState.Unlimited, _engine.GetStatus(Child, Platform.InstagramReels).State);
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(25)]
+    [InlineData(1440)]
+    public void Custom_limits_from_1_minute_to_a_whole_day_are_accepted(int minutes)
+    {
+        _admin.SaveUser(Child, "Test", true, [PlatformLimit.Minutes(Platform.YouTubeShorts, minutes)]);
+        var status = _engine.GetStatus(Child, Platform.YouTubeShorts);
+        Assert.Equal(TimeSpan.FromMinutes(minutes), status.Remaining);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-5)]
+    [InlineData(1441)]
+    public void Custom_limits_outside_the_range_are_refused(int minutes)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            _admin.SaveUser(Child, "Test", true, [PlatformLimit.Minutes(Platform.YouTubeShorts, minutes)]));
+        Assert.Null(_admin.GetUsers().Single(u => u.Sid == Child).Platforms
+            .Single(p => p.Platform == Platform.YouTubeShorts).Limit);
+    }
+
     [Fact]
     public void Turning_monitoring_off_lifts_all_limits()
     {

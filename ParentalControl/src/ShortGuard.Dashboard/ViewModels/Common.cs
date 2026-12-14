@@ -59,12 +59,17 @@ public sealed record LimitOption(string Label, bool Allowed, int? Minutes)
 {
     public static readonly LimitOption Blocked = new("Blocked", false, null);
     public static readonly LimitOption Unlimited = new("Unlimited", true, null);
+    /// <summary>"Custom…": the parent types the number of minutes in a box next to the list.</summary>
+    public static readonly LimitOption Custom = new("Custom…", true, null) { IsCustom = true };
+
+    public bool IsCustom { get; init; }
 
     public static IReadOnlyList<LimitOption> Standard { get; } =
     [
         Blocked,
         .. new[] { 5, 10, 15, 20, 30, 45, 60, 90, 120, 180 }.Select(OfMinutes),
         Unlimited,
+        Custom,
     ];
 
     public static LimitOption OfMinutes(int m) =>

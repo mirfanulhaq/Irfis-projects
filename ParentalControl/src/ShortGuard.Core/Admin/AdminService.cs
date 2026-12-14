@@ -128,6 +128,10 @@ public sealed class AdminService(ShortGuardDatabase db, PolicyEngine engine, ILo
 
     public void SaveUser(string sid, string name, bool monitored, IEnumerable<PlatformLimit> limits)
     {
+        limits = limits.ToList();
+        foreach (var l in limits)
+            if (l is { Allowed: true, DailyMinutes: int m } && LimitRules.ValidateMinutes(m) is { } error)
+                throw new ArgumentOutOfRangeException(nameof(limits), error);
         db.UpsertUser(new MonitoredUser(sid, name, monitored));
         foreach (var limit in limits)
             db.SetLimit(sid, limit);

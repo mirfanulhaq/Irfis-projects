@@ -58,7 +58,7 @@
                 <Grid Margin="0,18,0,4">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="220"/>
-                        <ColumnDefinition Width="240"/>
+                        <ColumnDefinition Width="370"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="PLATFORM" Style="{StaticResource Label}"/>
@@ -72,15 +72,32 @@
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="220"/>
-                                        <ColumnDefinition Width="240"/>
+                                        <ColumnDefinition Width="370"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <Rectangle Width="12" Height="12" RadiusX="3" RadiusY="3" Fill="{Binding Brush}"/>
                                         <TextBlock Text="{Binding Name}" Margin="10,0,0,0"/>
                                     </StackPanel>
-                                    <ComboBox Grid.Column="1" ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}"
-                                              Width="200" HorizontalAlignment="Left"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}"
+                                                  Width="200" HorizontalAlignment="Left"/>
+                                        <StackPanel Orientation="Horizontal" Margin="8,0,0,0">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsCustom}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBox Text="{Binding CustomMinutes, UpdateSourceTrigger=PropertyChanged}" Width="64"
+                                                     MaxLength="4" VerticalAlignment="Center" ToolTip="Minutes a day (1 to 1440)"/>
+                                            <TextBlock Text="min a day" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="{StaticResource Muted}"/>
+                                        </StackPanel>
+                                    </StackPanel>
                                     <TextBlock Grid.Column="2" Text="{Binding UsedText}" VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
@@ -96,6 +113,7 @@
                             Command="{Binding GiveExtraTimeCommand}" IsEnabled="{Binding Monitored}"/>
                 </StackPanel>
                 <TextBlock Text="{Binding Message}" Style="{StaticResource SuccessText}"/>
+                <TextBlock Text="{Binding Error}" Style="{StaticResource ErrorText}"/>
             </StackPanel>
         </Border>
     </StackPanel>

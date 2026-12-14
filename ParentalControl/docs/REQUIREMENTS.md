@@ -45,7 +45,7 @@ while leaving normal browsing of those sites untouched.
 
 ### 3.4 Limits & enforcement
 - FR-13 The admin sets a **daily limit per platform per user** (e.g. Shorts 30 min, TikTok 0 = blocked,
-        or "Unlimited").
+        or "Unlimited"); any custom value from 1 to 1440 minutes can be typed in (v1.1).
 - FR-14 A warning notification appears 5 minutes and 1 minute before a limit runs out.
 - FR-15 When a limit is reached, the browser is redirected to the site's home page
         (youtube.com, instagram.com, dailymotion.com; TikTok → google.com, as all of TikTok is short videos).
@@ -86,6 +86,7 @@ while leaving normal browsing of those sites untouched.
 - D-4  (2026-12-11) Dashboard protected by both the Windows administrator prompt (UAC) and the ShortGuard password.
 - D-5  (2026-12-11) Installer bundles the .NET runtime (self-contained), so target PCs need nothing else.
 - D-6  (2026-12-11) "Forgot password?" resets the ShortGuard password (limits kept); safe because the dashboard is behind UAC.
+- D-8  (2026-12-15) v1.1: custom daily limit (1–1440 minutes) in addition to the preset list.
 - D-7  (2026-12-12) Added FR-24: dashboard shows a live "Protection active / NOT active" status.
 
 ## 7. Technical design summary

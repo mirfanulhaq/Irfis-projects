@@ -13,7 +13,7 @@ Everything else on those websites, like normal YouTube videos, search and profil
 - You need to be signed in to **your own administrator account** to install ShortGuard and to open its dashboard.
 
 ## 2. Install
-1. Double-click **ShortGuard-Setup-1.0.0.exe**.
+1. Double-click **ShortGuard-Setup-1.1.0.exe**.
 2. Windows may show a blue screen titled **"Windows protected your PC"**. Click **More info**, then **Run anyway**.
    This appears because ShortGuard does not have a paid publisher certificate. It is expected.
 3. Click **Yes** when Windows asks whether to allow the app to make changes.
@@ -38,6 +38,7 @@ After 5 wrong passwords, the dashboard makes you wait 30 seconds. The wait doubl
 4. For each platform, choose a daily limit:
    - **Blocked**: the child cannot watch it at all.
    - **5 minutes** to **3 hours a day**.
+   - **Custom…**: type any number of minutes, from 1 to 1440 (a whole day), in the box that appears.
    - **Unlimited**: not limited, but time is still recorded.
 5. Click **Save changes**. The new limits apply within a few seconds, even if the child is signed in.
 

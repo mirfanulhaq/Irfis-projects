@@ -70,10 +70,24 @@ public sealed partial class UserEditViewModel : ObservableObject
 
     partial void OnMonitoredChanged(bool value) => IsDirty = true;
 
+    [ObservableProperty] private string? _error;
+
     [RelayCommand]
     private void Save()
     {
-        _admin.SaveUser(Sid, Name, Monitored, Rows.Select(r => r.Selected.ToLimit(r.Platform)));
+        Message = null;
+        Error = null;
+        var limits = new List<ShortGuard.Core.Policy.PlatformLimit>();
+        foreach (var row in Rows)
+        {
+            if (!row.TryGetLimit(out var limit, out var error))
+            {
+                Error = $"{row.Name}: {error}";
+                return;
+            }
+            limits.Add(limit);
+        }
+        _admin.SaveUser(Sid, Name, Monitored, limits);
         IsDirty = false;
         Message = Monitored
             ? $"Saved. {Name}'s new limits apply within a few seconds."
@@ -94,8 +108,17 @@ public sealed partial class PlatformRowViewModel : ObservableObject
     {
         Platform = usage.Platform;
         var current = LimitOption.From(usage.Limit);
-        Options = LimitOption.Standard.Contains(current) ? LimitOption.Standard : [.. LimitOption.Standard, current];
-        _selected = current;
+        Options = LimitOption.Standard;
+        if (Options.Contains(current))
+        {
+            _selected = current;
+        }
+        else
+        {
+            // A limit that is not in the list (e.g. 25 minutes) is shown as "Custom…" with its number.
+            _selected = LimitOption.Custom;
+            _customMinutes = current.Minutes?.ToString(System.Globalization.CultureInfo.CurrentCulture) ?? "";
+        }
         UsedText = usage.UsedToday > TimeSpan.Zero ? PlatformLook.Minutes(usage.UsedToday) : "—";
     }
 
@@ -106,5 +129,34 @@ public sealed partial class PlatformRowViewModel : ObservableObject
     public string UsedText { get; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsCustom))]
     private LimitOption _selected;
+
+    /// <summary>The minutes typed in the box shown when "Custom…" is chosen.</summary>
+    [ObservableProperty]
+    private string _customMinutes = "";
+
+    public bool IsCustom => Selected.IsCustom;
+
+    public bool TryGetLimit(out ShortGuard.Core.Policy.PlatformLimit limit, out string? error)
+    {
+        limit = Selected.ToLimit(Platform);
+        error = null;
+        if (!Selected.IsCustom)
+            return true;
+
+        if (!int.TryParse(CustomMinutes.Trim(), System.Globalization.NumberStyles.Integer,
+                System.Globalization.CultureInfo.CurrentCulture, out var minutes))
+        {
+            error = $"type the number of minutes for the custom limit (1 to {ShortGuard.Core.Policy.LimitRules.MaxDailyMinutes}).";
+            return false;
+        }
+        if (ShortGuard.Core.Policy.LimitRules.ValidateMinutes(minutes) is { } invalid)
+        {
+            error = invalid;
+            return false;
+        }
+        limit = ShortGuard.Core.Policy.PlatformLimit.Minutes(Platform, minutes);
+        return true;
+    }
 }
